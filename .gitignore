@@ -1,0 +1,9 @@
+# Terraform sensitive files
+infra/terraform.tfvars
+infra/*.tfvars
+infra/*.tfstate
+infra/*.tfstate.backup
+infra/terraform.json
+infra/.terraform/
+infra/.terraform.lock.hcl
+crash.log
