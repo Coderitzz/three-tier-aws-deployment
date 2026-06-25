@@ -1,0 +1,19 @@
+---
+- name: Configure web server
+  hosts: webservers
+  vars_files:
+    - vault/secrets.yml
+  vars:
+    db_private_ip: "{{ hostvars[groups['dbservers'][0]]['inventory_hostname'] }}"
+  roles:
+    - common
+    - docker
+    - web
+
+- name: Configure db server
+  hosts: dbservers
+  vars_files:
+    - vault/secrets.yml
+  roles:
+    - common
+    - db

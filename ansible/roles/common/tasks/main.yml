@@ -1,0 +1,13 @@
+---
+- name: Update dnf cache
+  dnf:
+    update_cache: yes
+
+- name: Install common packages
+  dnf:
+    name:
+      - git
+      - unzip
+      - python3-pip
+    state:
+      present

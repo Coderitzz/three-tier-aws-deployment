@@ -7,3 +7,7 @@ infra/terraform.json
 infra/.terraform/
 infra/.terraform.lock.hcl
 crash.log
+vault/.vault_pass
+infra/*.pem
+*.pem
+.env

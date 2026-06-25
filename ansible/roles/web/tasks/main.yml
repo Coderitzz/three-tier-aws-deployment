@@ -1,0 +1,36 @@
+---
+- name: Create app directory
+  file:
+    path: /home/ec2-user/three-tier-aws-deployment/app
+    state: directory
+    owner: ec2-user
+    mode: '0755'
+
+- name: Copy app files to server
+  copy:
+    src: ../../../../app/
+    dest: /home/ec2-user/app/
+    owner: ec2-user
+    mode: '0644'
+
+- name: Generate .env file from vault secrets
+  template:
+    src: .env.j2
+    dest: /home/ec2-user/app/.env
+    owner: ec2-user
+    mode: '0600'
+
+- name: Build Flask API image manually
+  shell: docker build -t flask-api:latest .
+  args:
+    chdir: /home/ec2-user/app/api
+
+- name: Start app with docker compose
+  shell: docker-compose up -d
+  args:
+    chdir: /home/ec2-user/app
+  environment:
+    DB_HOST: "{{ db_private_ip }}"
+    DB_NAME: "{{ db_name }}"
+    DB_USER: "{{ db_user }}"
+    DB_PASSWORD: "{{ db_password }}"
